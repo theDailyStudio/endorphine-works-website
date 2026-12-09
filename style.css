@@ -1,0 +1,313 @@
+/* Endorphine-Works GmbH: Farben und Schriften wie in der App The Daily Studio
+   (lib/theme/app_colors.dart, assets/fonts/). Alles wird selbst ausgeliefert. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/assets/fonts/InterTight-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/assets/fonts/InterTight-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0d1b3e;
+  --sub-text: #5e6b85;
+  --label: #8892aa;
+  --card: #f4f6fb;
+  --hairline: #e0e4ef;
+  --accent: #1a2e5a;
+  --action: #ee3f00;
+  --surface: #ffffff;
+  --radius: 20px;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Inter Tight", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+a:hover {
+  text-decoration-color: var(--accent);
+}
+a:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Kopf */
+.site-header {
+  padding: 56px 0 40px;
+}
+.wordmark {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(32px, 9vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.wordmark a {
+  color: inherit;
+  text-decoration: none;
+}
+.tagline {
+  margin: 16px 0 0;
+  max-width: 30ch;
+  font-size: clamp(19px, 4.6vw, 24px);
+  line-height: 1.4;
+  color: var(--sub-text);
+}
+
+/* Kopf der Unterseiten: nur der Schriftzug, kleiner */
+.site-header--small {
+  padding: 28px 0 8px;
+}
+.site-header--small .wordmark {
+  font-size: 22px;
+}
+
+/* Abschnitte */
+main section {
+  padding: 32px 0;
+  border-top: 1px solid var(--hairline);
+}
+h2 {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+p {
+  margin: 0 0 14px;
+  color: var(--sub-text);
+}
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Produktkarte */
+.product-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+}
+.product-card img {
+  width: 220px;
+  margin-bottom: 22px;
+}
+.product-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.product-card p {
+  margin-bottom: 22px;
+}
+
+/* Handlungsknopf: Orange mit weißer Schrift erreicht 3,9:1. Darum groß und fett
+   (ab 18,7 px fett gilt die Grenze 3:1 für große Schrift). */
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--action);
+  color: #ffffff;
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.button:hover {
+  background: #d63900;
+}
+.button:active {
+  transform: scale(0.98);
+}
+
+/* Kontakt */
+.contact {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 24px;
+}
+.contact dt {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sub-text);
+}
+.contact dt:first-child {
+  margin-top: 0;
+}
+.contact dd {
+  margin: 0;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+/* Rechtstexte */
+.legal {
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+.legal h1 {
+  margin: 0 0 20px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.legal h2 {
+  margin-top: 34px;
+  font-size: 21px;
+}
+.legal p {
+  overflow-wrap: anywhere;
+}
+.legal .fine {
+  font-size: 15px;
+}
+.legal strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 404 */
+.not-found {
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+.not-found h1 {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.1;
+}
+.not-found p {
+  margin-bottom: 28px;
+}
+
+/* Fußzeile */
+.site-footer {
+  margin-top: 24px;
+  padding: 28px 0 48px;
+  border-top: 1px solid var(--hairline);
+  font-size: 15px;
+  color: var(--sub-text);
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+}
+.site-footer nav {
+  display: flex;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .site-header {
+    padding: 96px 0 56px;
+  }
+  .site-header--small {
+    padding: 40px 0 8px;
+  }
+  main section {
+    padding: 44px 0;
+  }
+  .product-card {
+    padding: 36px 36px;
+  }
+  .contact {
+    grid-template-columns: max-content 1fr;
+    align-items: baseline;
+  }
+  .contact dt,
+  .contact dt:first-child {
+    margin-top: 0;
+  }
+  .site-footer .wrap {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
